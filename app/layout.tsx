@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -9,8 +9,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const hind = Hind_Siliguri({
-  variable: "--font-hind",
+// Noto Sans Bengali over Hind Siliguri: Hind's ১ is easily mistaken for ৪/৭
+// at the sizes this site uses it (the hero tagline is 17px).
+const bengali = Noto_Sans_Bengali({
+  variable: "--font-bengali",
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -26,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${hind.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${bengali.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

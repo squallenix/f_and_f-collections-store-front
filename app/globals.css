@@ -14,7 +14,7 @@
   --color-line: #efe2d8;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-bangla: var(--font-hind), var(--font-jakarta), sans-serif;
+  --font-bangla: var(--font-bengali), var(--font-jakarta), sans-serif;
 
   --shadow-soft: 0 18px 50px -30px rgba(28, 21, 18, 0.45);
   --shadow-card:
@@ -45,8 +45,11 @@
   }
 }
 
+/* Uses the next/font variable directly: a `@theme` token referenced only from
+   plain CSS gets tree-shaken by Tailwind, which silently dropped this
+   declaration and left Bangla text in the Latin fallback font. */
 .bn {
-  font-family: var(--font-bangla);
+  font-family: var(--font-bengali), var(--font-jakarta), sans-serif;
   line-height: 1.75;
 }
 
