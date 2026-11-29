@@ -11,7 +11,11 @@ const API_ORIGIN =
  */
 export async function getStorefront(): Promise<StorefrontPayload> {
   "use cache";
-  cacheLife({ revalidate: 300, stale: 300 });
+  // The catalog must reflect the admin panel immediately, so the server
+  // regenerates it in the background one second after a view. `stale`/`expire`
+  // stay at five minutes or more only because Next drops shorter-lived caches
+  // out of the prerendered page; they are not how long old products are served.
+  cacheLife({ stale: 300, revalidate: 1, expire: 3600 });
   cacheTag("products", "banners", "contacts");
 
   const res = await fetch(`${API_ORIGIN}/api/public/storefront`, {

@@ -25,6 +25,13 @@ export function resolveImageUrl(raw: string | null | undefined): string | null {
       url.hostname === "0.0.0.0";
 
     if (isLoopback) return `${API_ORIGIN}${url.pathname}${url.search}`;
+
+    // Same API host but a stale scheme (the backend can hand back http:// URLs)
+    // would be blocked as mixed content on an https deployment.
+    if (url.hostname === new URL(API_ORIGIN).hostname) {
+      return `${API_ORIGIN}${url.pathname}${url.search}`;
+    }
+
     return url.toString();
   } catch {
     return null;
