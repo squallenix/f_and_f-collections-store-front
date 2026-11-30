@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    remotePatterns: [new URL(`${API_ORIGIN}/**`)],
+    formats: ["image/avif", "image/webp"],
+    qualities: [50, 75],
+    minimumCacheTTL: 2_678_400, // 31 days — GridFS URLs are immutable
+  },
   turbopack: {
     rules: {
       "*.css": {

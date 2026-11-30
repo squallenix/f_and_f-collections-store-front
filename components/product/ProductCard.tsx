@@ -29,7 +29,7 @@ export function ProductCard({
           alt={`${product.nameEn} in a food-grade sealed plastic jar`}
           sizes="(max-width: 768px) 50vw, 280px"
           fallbackLabel={product.nameEn}
-          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+          className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
             outOfStock ? "opacity-75 saturate-[0.85]" : ""
           }`}
         />

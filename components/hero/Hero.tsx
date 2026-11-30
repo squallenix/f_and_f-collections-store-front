@@ -105,9 +105,9 @@ export function Hero({
                     : "F&F Collection spice jars in food-grade plastic containers"
                 }
                 fallbackLabel="F&F Collection"
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 520px"
-                className="h-full w-full object-cover"
+                className="object-cover"
               />
               <div
                 aria-hidden="true"

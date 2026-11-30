@@ -24,7 +24,7 @@ export function Header({ contact }: { contact: PublicContact | null }) {
               alt="F&F Collection logo"
               width={80}
               height={80}
-              priority
+              preload
               className="h-full w-full object-cover"
             />
           </span>

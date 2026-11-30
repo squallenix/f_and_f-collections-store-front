@@ -48,7 +48,7 @@ export function PromoBanners({
                   alt={banner.titleEn}
                   fallbackLabel={`Promo ${banner.slotNumber}`}
                   sizes="(max-width: 640px) 100vw, 220px"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="object-cover"
                 />
               </div>
             </article>

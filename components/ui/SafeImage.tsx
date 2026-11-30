@@ -1,27 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+
+/** Tiny 1×1 peach data-URL used as blur placeholder for remote images. */
+const BLUR_DATA_URL =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8f5qhHgAHIAJhfhfzWAAAAABJRU5ErkJggg==";
 
 interface SafeImageProps {
   src: string | null;
   alt: string;
   className?: string;
-  priority?: boolean;
+  /** Preload the image (above-the-fold hero, LCP candidate). */
+  preload?: boolean;
   fallbackLabel?: string;
   sizes?: string;
 }
 
 /**
- * Plain <img> for API-hosted media: the host can differ per environment, and
- * GridFS URLs are already immutable and cache-friendly. If the bytes are gone
- * (stale id, missing seed asset) it degrades to a designed peach block instead
- * of a broken-image icon.
+ * Optimised image wrapper for API-hosted media.
+ *
+ * Uses `next/image` with `fill` so the parent controls dimensions and the
+ * Next.js optimizer handles format conversion, responsive `srcset`, and
+ * CDN-level caching. Falls back to a styled peach block when the URL is
+ * missing or the fetch fails.
  */
 export function SafeImage({
   src,
   alt,
   className = "",
-  priority = false,
+  preload = false,
   fallbackLabel,
   sizes,
 }: SafeImageProps) {
@@ -59,14 +67,15 @@ export function SafeImage({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
       src={src}
       alt={alt}
-      sizes={sizes}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      fetchPriority={priority ? "high" : "auto"}
+      fill
+      sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
+      quality={75}
+      placeholder="blur"
+      blurDataURL={BLUR_DATA_URL}
+      preload={preload}
       onError={() => setFailed(true)}
       className={className}
     />
